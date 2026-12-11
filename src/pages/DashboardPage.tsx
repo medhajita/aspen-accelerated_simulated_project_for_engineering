@@ -1,4 +1,5 @@
 import { Clock, Flag, ShieldAlert, Sparkles, Trophy, Wallet } from 'lucide-react'
+import ReportActions from '../components/ReportActions'
 import type { ReactNode } from 'react'
 import {
   CartesianGrid,
@@ -77,7 +78,7 @@ function DashboardView({ sim }: { sim: SimState }) {
           </Link>
         )}
       </div>
-
+      <ReportActions sim={sim} />
       {/* Les 4 dimensions de la charte */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard

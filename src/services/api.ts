@@ -24,8 +24,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const onLoginPage = window.location.pathname.startsWith('/login')
-    if (error.response?.status === 401 && !onLoginPage) {
+    /*const onLoginPage = window.location.pathname.startsWith('/login')
+    if (error.response?.status === 401 && !onLoginPage) {*/
+        const onAuthPage = ['/login', '/register'].some((p) => window.location.pathname.startsWith(p))
+    if (error.response?.status === 401 && !onAuthPage) {
       localStorage.removeItem(TOKEN_KEY)
       localStorage.removeItem(USER_KEY)
       window.location.href = '/login'
